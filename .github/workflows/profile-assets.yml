@@ -1,0 +1,57 @@
+name: Profile assets
+
+on:
+  pull_request:
+    paths:
+      - README.md
+      - assets/**
+      - scripts/**
+      - .github/workflows/profile-assets.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/**
+      - .github/workflows/profile-assets.yml
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
+
+  refresh:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: profile-calendar-refresh
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Generate contribution SVGs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROFILE_LOGIN: ${{ github.repository_owner }}
+        run: python3 scripts/generate_contributions.py --login "$PROFILE_LOGIN"
+      - name: Commit if the calendar changed
+        run: |
+          git add assets/contributions-dark.svg assets/contributions-light.svg
+          if git diff --cached --quiet; then
+            echo 'Calendar unchanged'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: refresh contribution calendar'
+          git push origin HEAD:main
