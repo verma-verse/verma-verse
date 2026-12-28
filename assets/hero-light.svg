@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="310" viewBox="0 0 960 310" role="img" aria-labelledby="title desc">
+<title id="title">Ashish Verma — Systems and infrastructure engineer</title>
+<desc id="desc">A terminal-inspired control plane with animated packets flowing among Go services, Kubernetes, Kafka, storage and telemetry. The network is illustrative.</desc>
+<defs>
+ <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#dce9e9" stroke-width="1"/></pattern>
+ <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1f7f6"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+ <clipPath id="clip"><rect width="960" height="310" rx="16"/></clipPath>
+</defs>
+<style>
+ text{font-family:ui-monospace,SFMono-Regular,Consolas,Liberation Mono,monospace}
+ .packets{fill:#008a70;}
+ .cursor{animation:blink 1.2s steps(1,end) infinite}
+ .pulse{animation:pulse 4s ease-in-out infinite;transform-origin:532px 143px}
+ @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+ @keyframes pulse{0%,100%{opacity:.22;transform:scale(1)}50%{opacity:.65;transform:scale(1.08)}}
+ @media(prefers-reduced-motion:reduce){.packets{display:none}.cursor,.pulse{animation:none}}
+</style>
+<g clip-path="url(#clip)">
+ <rect width="960" height="310" fill="url(#surface)"/>
+ <rect x="470" y="0" width="490" height="310" fill="url(#grid)" opacity=".8"/>
+ <path d="M0 38H960M470 38V281M0 281H960" stroke="#a6c7ca" fill="none"/>
+ <circle cx="20" cy="19" r="4" fill="#ef7777"/><circle cx="34" cy="19" r="4" fill="#eac16b"/><circle cx="48" cy="19" r="4" fill="#70cba0"/>
+ <text x="68" y="23" fill="#4b6973" font-size="11">ashish@verma-verse:~</text>
+ <text x="936" y="23" text-anchor="end" fill="#007c68" font-size="11">SYSTEMS / INFRASTRUCTURE</text>
+ <text x="28" y="75" font-size="14" fill="#007c68">$ whoami</text>
+ <text x="27" y="120" fill="#173642" font-size="37" font-weight="700" letter-spacing="-1.5">ASHISH VERMA</text>
+ <text x="28" y="151" fill="#4b6973" font-size="16">Software Engineer · Arista Networks</text>
+ <text x="28" y="188" fill="#173642" font-size="14">Building reliable distributed systems.</text>
+ <text x="28" y="211" fill="#173642" font-size="14">Exploring AI infrastructure &amp; tooling.</text>
+ <text x="28" y="248" fill="#007c68" font-size="13">$ ship --reliably</text><rect class="cursor" x="180" y="236" width="8" height="15" rx="1" fill="#007c68"/>
+ <text x="936" y="269" text-anchor="end" fill="#4b6973" font-size="10">ILLUSTRATIVE SERVICE TOPOLOGY</text>
+ <g fill="none" stroke="#a6c7ca" stroke-width="1.7"><path d="M565 143 C610 143 620 65 675 65"/><path d="M565 143 C610 143 622 143 675 143"/><path d="M565 143 C610 143 620 221 675 221"/><path d="M775 65 C790 65 806 105 831 105"/><path d="M775 143 C798 143 800 105 831 105"/><path d="M775 143 C798 143 804 185 831 185"/><path d="M775 221 C795 221 800 185 831 185"/></g>
+ <g class="packets"><circle r="3"><animateMotion dur="3.4s" begin="0s" repeatCount="indefinite" path="M565 143 C610 143 620 65 675 65"/></circle><circle r="3"><animateMotion dur="3.8s" begin="-1.5s" repeatCount="indefinite" path="M565 143 C610 143 622 143 675 143"/></circle><circle r="3"><animateMotion dur="4.2s" begin="-2.4s" repeatCount="indefinite" path="M565 143 C610 143 620 221 675 221"/></circle><circle r="3"><animateMotion dur="3.4s" begin="-1.4s" repeatCount="indefinite" path="M775 65 C790 65 806 105 831 105"/></circle><circle r="3"><animateMotion dur="3.7s" begin="-0.8s" repeatCount="indefinite" path="M775 143 C798 143 800 105 831 105"/></circle><circle r="3"><animateMotion dur="3.8s" begin="-2s" repeatCount="indefinite" path="M775 143 C798 143 804 185 831 185"/></circle><circle r="3"><animateMotion dur="4s" begin="-3s" repeatCount="indefinite" path="M775 221 C795 221 800 185 831 185"/></circle></g>
+ <circle class="pulse" cx="532" cy="143" r="42" fill="none" stroke="#007c68" stroke-width="2"/>
+ <circle cx="532" cy="143" r="34" fill="#e4f2ee" stroke="#007c68" stroke-width="1.7"/>
+ <text x="532" y="148" fill="#007c68" font-weight="700" font-size="15" text-anchor="middle">AV</text>
+ <g><rect x="675" y="46" width="100" height="38" rx="6" fill="#e4f2ee" stroke="#a6c7ca"/><circle cx="685" cy="57" r="2.5" fill="#007c68"/><text x="728" y="61" fill="#173642" text-anchor="middle" font-size="11" font-weight="700">Go</text><text x="725" y="75" fill="#4b6973" text-anchor="middle" font-size="9">services</text></g><g><rect x="675" y="124" width="100" height="38" rx="6" fill="#e4f2ee" stroke="#a6c7ca"/><circle cx="685" cy="135" r="2.5" fill="#007c68"/><text x="728" y="139" fill="#173642" text-anchor="middle" font-size="11" font-weight="700">Kubernetes</text><text x="725" y="153" fill="#4b6973" text-anchor="middle" font-size="9">orchestration</text></g><g><rect x="675" y="202" width="100" height="38" rx="6" fill="#e4f2ee" stroke="#a6c7ca"/><circle cx="685" cy="213" r="2.5" fill="#007c68"/><text x="728" y="217" fill="#173642" text-anchor="middle" font-size="11" font-weight="700">Kafka</text><text x="725" y="231" fill="#4b6973" text-anchor="middle" font-size="9">events</text></g><g><rect x="831" y="86" width="96" height="38" rx="6" fill="#e4f2ee" stroke="#a6c7ca"/><circle cx="841" cy="97" r="2.5" fill="#007c68"/><text x="882" y="101" fill="#173642" text-anchor="middle" font-size="11" font-weight="700">MySQL</text><text x="879" y="115" fill="#4b6973" text-anchor="middle" font-size="9">storage</text></g><g><rect x="831" y="166" width="96" height="38" rx="6" fill="#e4f2ee" stroke="#a6c7ca"/><circle cx="841" cy="177" r="2.5" fill="#007c68"/><text x="882" y="181" fill="#173642" text-anchor="middle" font-size="11" font-weight="700">Telemetry</text><text x="879" y="195" fill="#4b6973" text-anchor="middle" font-size="9">signals</text></g>
+ <text x="28" y="299" fill="#4b6973" font-size="10">BENGALURU, INDIA  /  GO · LINUX · KUBERNETES · KAFKA</text>
+ <text x="936" y="299" fill="#007c68" text-anchor="end" font-size="10">VERMA-VERSE</text>
+</g><rect x=".5" y=".5" width="959" height="309" rx="15.5" fill="none" stroke="#a6c7ca"/>
+</svg>
